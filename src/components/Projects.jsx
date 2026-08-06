@@ -1,130 +1,110 @@
 import { motion } from "framer-motion";
-import { FaGithub, FaArrowRight } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
+import attendanceApp from "../assets/attendance-app.png";
+import id_card_detector from "../assets/id_card_detector.jpg";
 
 const projects = [
   {
-    title: "AI Smart Attendance System",
+     title: "AI Smart Attendance System",
     description:
-      "An AI-powered attendance system using Face Recognition and Voice Authentication with Python, Streamlit, Supabase and Resemblyzer.",
-    tech: [
-      "Python",
-      "OpenCV",
-      "Streamlit",
-      "Supabase",
-      "Face Recognition",
-    ],
-    github: "https://github.com/Manishgku",
-    live: "#",
-    featured: true,
+      "AI-based Smart Attendance System using Face Recognition and Voice Authentication for secure, automated attendance management. Enables real-time biometric verification and prevents proxy attendance.",
+    tech: ["Python", "OpenCV", "Streamlit", "Supabase", "Resemblyzer"],
+    badge: "🏆 University-Level First Prize",
+    github: "https://github.com/Manishgku/Manish-durgesh-",
+    image: attendanceApp,
+    
   },
   {
     title: "ID Card Detector System",
     description:
-      "Detects and extracts information from ID cards using Computer Vision and OCR techniques.",
-    tech: [
-      "Python",
-      "OpenCV",
-      "OCR",
-      "Image Processing",
-    ],
+      "A system that detects and extracts information from ID cards using computer vision and image processing techniques, reducing manual data entry effort.",
+    tech: ["Python", "OpenCV", "Image Processing"],
+    badge: null,
     github: "https://github.com/Manishgku/id-card-detector",
-    live: "#",
-    featured: false,
+    image: id_card_detector,
   },
+  {
+    title: "Railway Vision AI — Data Analysis",
+    description:
+      "An AI-based data analysis project for the railway domain, applying analytics techniques to derive meaningful insights from railway-related data.",
+    tech: ["Python", "Data Analysis", "AI"],
+    badge: "🚧 In Progress",
+    github: "https://github.com/Manishgku",
+    image: null,
+  },
+  
 ];
 
 const Projects = () => {
   return (
-    <section
-      id="projects"
-      className="py-28 px-6 bg-black"
-    >
-      <div className="max-w-7xl mx-auto">
+    <section id="projects" className="bg-black text-white py-20 px-6 md:px-16">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-5xl mx-auto"
+      >
+        <h2 className="text-4xl font-bold mb-12 text-center">
+          My <span className="text-blue-500">Projects</span>
+        </h2>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-5xl font-bold text-center mb-16"
-        >
-          Featured <span className="text-blue-500">Projects</span>
-        </motion.h2>
-
-        <div className="grid lg:grid-cols-2 gap-10">
-
-          {projects.map((project, index) => (
-
+        <div className="grid md:grid-cols-2 gap-8">
+          {projects.map((project, i) => (
             <motion.div
-              key={index}
-              whileHover={{
-                y: -10,
-                scale: 1.02,
-              }}
-              className="rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-8 backdrop-blur-xl"
+              key={i}
+              whileHover={{ y: -6 }}
+              className="relative bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition group"
             >
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                title="View on GitHub"
+                className="absolute top-5 right-5 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-gray-800/80 backdrop-blur border border-gray-700 text-gray-300 group-hover:bg-blue-600 group-hover:border-blue-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all"
+              >
+                <FaGithub className="text-lg" />
+              </a>
 
-              {project.featured && (
-                <span className="inline-block mb-5 px-4 py-1 rounded-full bg-blue-600 text-sm">
-                  ⭐ Featured Project
-                </span>
+              {project.image && (
+                <div className="w-full h-48 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                </div>
               )}
 
-              <h3 className="text-3xl font-bold mb-4">
-                {project.title}
-              </h3>
-
-              <p className="text-gray-400 leading-8 mb-6">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-3 mb-8">
-
-                {project.tech.map((item) => (
-                  <span
-                    key={item}
-                    className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm"
-                  >
-                    {item}
+              <div className="p-6">
+                {project.badge && (
+                  <span className="inline-block bg-blue-600/20 text-blue-400 text-xs font-medium px-3 py-1 rounded-full mb-3">
+                    {project.badge}
                   </span>
-                ))}
-
+                )}
+                <h3 className="text-xl font-semibold mb-2 pr-8">{project.title}</h3>
+                <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t, j) => (
+                    <span
+                      key={j}
+                      className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <div className="flex gap-5">
-
-                
-                <a
-  href={project.github}
-  target="_blank"
-    rel="noopener noreferrer"
-  rel="noopener noreferrer"
-  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition"
->
-                  <FaGithub />
-                  GitHub
-                </a>
-
-               <a
-  href={project.live}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-500 hover:bg-blue-600 transition"
->
-  Live Demo
-  <FaArrowRight />
-</a>
-
-              </div>
-
             </motion.div>
-
           ))}
-
         </div>
-
-      </div>
+      </motion.div>
     </section>
   );
 };
 
 export default Projects;
+
+

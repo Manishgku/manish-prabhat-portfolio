@@ -18,6 +18,10 @@ export default function Navbar() {
           </li>
 
           <li className="hover:text-white cursor-pointer">
+            <a href="#skills">Skills</a>
+          </li>
+
+          <li className="hover:text-white cursor-pointer">
             <a href="#projects">Projects</a>
           </li>
 

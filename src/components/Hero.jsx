@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import profilePic from "../assets/profile.jpg";
+import { FaDownload } from "react-icons/fa";
 
 const Hero = () => {
   return (
@@ -53,26 +54,32 @@ const Hero = () => {
           Excel and Power BI.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col sm:flex-row items-center gap-8 mt-2">
           <a
             href="#projects"
             className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 transition px-8 py-3 rounded-full font-semibold shadow-[0_0_25px_rgba(59,130,246,0.4)]"
           >
             View Projects
           </a>
-          <a
-            href="#contact"
-            className="border border-gray-600 hover:border-blue-500 hover:text-blue-400 transition px-8 py-3 rounded-full font-semibold"
-          >
-            Get In Touch
+
+          {/* Get In Touch with Download Resume overlapping on top */}
+          <div className="relative">
             <a
-  href="/Manish_Prabhat_Resume.pdf"
-  download
-  className="px-6 py-3 rounded-full border border-blue-500 text-white hover:bg-blue-600 transition"
->
-  Download Resume
-</a>
-          </a>
+              href="#contact"
+              className="block border border-gray-600 hover:border-blue-500 transition px-12 py-4 rounded-full font-semibold text-lg"
+            >
+              Get In Touch
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="absolute -right-8 top-1/2 -translate-y-1/2 flex items-center gap-2 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 transition px-5 py-2.5 rounded-full font-semibold text-sm shadow-[0_0_20px_rgba(59,130,246,0.5)] border-2 border-black"
+            >
+              <FaDownload className="text-xs" />
+              Download Resume
+            </a>
+          </div>
         </div>
       </motion.div>
 
@@ -90,3 +97,5 @@ const Hero = () => {
 };
 
 export default Hero;
+
+
