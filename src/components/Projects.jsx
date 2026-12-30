@@ -3,6 +3,7 @@ import { FaGithub, FaCode } from "react-icons/fa";
 import attendanceApp from "../assets/attendance-app.png";
 import id_card_detector from "../assets/id_card_detector.jpg";
 import parksmart from "../assets/parksmart.png";
+import churnImg from "../assets/churn-prediction.png";
 
 const projects = [
   {
@@ -43,6 +44,16 @@ const projects = [
     image: parksmart, // <-- Yahan null ki jagah parksmart likh do
   
   },
+  {
+  title: "Customer Churn Prediction System",
+  badge: "🚀 Live Project",
+  description:
+    "An end-to-end machine learning web app that predicts customer churn using classification models, featuring real-time risk scoring, automated retention tips, bulk CSV batch scoring, and model insights.",
+  tech: ["Python", "Scikit-learn", "Pandas", "Streamlit"],
+  github: "https://github.com/Manishgku/customer-churn-prediction",
+  live: "https://customer-churn-prediction-8mwf44xdnbxxtkytq8xm4f.streamlit.app/",
+  image: churnImg,
+},
 ];
 
 const Projects = () => {
